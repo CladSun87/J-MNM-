@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es"> 
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inicio — J-MnM</title>
+    <link rel="stylesheet" href="style.css"> 
+    
+</head>
+<body>
+    <div class="sidebar">
+    <a href="index.html" class="active-index">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 9v11h6v-6h6v6h6V9z"/></svg>
+        <span class="label-text">Inicio</span>
+    </a>
+    <a href="catalogo.html" class="active-catalogo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 14h16V8H4v10zM9 10h6v6H9z"/></svg>
+        <span class="label-text">Catálogo</span>
+    </a>
+    <a href="coleccion.html" class="active-coleccion">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 2v2H4v7h12v-2h7v2h-2v7H9v2h2v-2h7v-7h-7v2H4V2z"/></svg>
+        <span class="label-text">Colección</span>
+    </a>
+    <a href="detalles.html" class="active-detalles">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <span class="label-text">Detalles</span>
+    </a>
+    <a href="carrito.html" class="active-carrito">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM17 18c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zm-8.8-5h10.4l3.1-7H5.2L4.7 4H2v2h2.2l2.1 5-1.7 3.2c-.28.53-.42 1.15-.42 1.78C4.2 16.99 5 18 6.5 18H17v-2H6.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5H17l2-4H7.9l-1.6 3z"/></svg>
+        <span class="label-text">Mi Carrito <span id="cart-count" class="badge">0</span></span>
+    </a>
+    <a href="usuario.html" class="active-usuario">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.88 6-3.88s5.97 1.89 6 3.88c-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+        <span class="label-text">Mi Perfil</span>
+    </a>
+</div>
+
+<script>
+    // 1. Obtiene el nombre del archivo actual (ej: 'catalogo.html')
+    // y lo limpia para usarlo como identificador.
+    const activePageID = window.location.pathname.split('/').pop().replace('.html', '');
+    
+    // 2. Construye el selector de clase basándose en el identificador (ej: '.active-catalogo')
+    const selector = `.active-${activePageID}`;
+
+    // 3. Busca el enlace correspondiente en la barra lateral.
+    const activeLink = document.querySelector(selector);
+    
+    // 4. Si lo encuentra, le agrega la clase 'active' para aplicar los estilos de énfasis.
+    if (activeLink) {
+        activeLink.classList.add('active');
+    }
+</script>
+    <div class="brand">
+            <div class="logo">HOME</div>
+            <div>
+                <div class="title">J-MnM</div>
+                    <div class="subtitle">piece by piece</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="carousel" id="main-carousel">
+        <div class="moved-index-message">Cargando sets del carrusel...</div>
+    </section>
+
+    <section id="store-map" style="max-width:1100px;margin:12px auto;padding:12px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,0.12);background:linear-gradient(180deg,#08101a,#071218);color:#fff;">
+        <h3 style="margin:6px 0 10px;text-align:center">Nuestra Ubicación (Tienda J-MnM)</h3>
+        <div style="width:100%;height:360px;overflow:hidden;border-radius:8px;box-shadow:inset 0 0 0 1000px rgba(0,0,0,0.05)">
+            <iframe title="Mapa de J-MnM" src="https://maps.app.goo.gl/Wd2aDf1WF4XRMk2E6" style="width:100%;height:100%;border:0;border-radius:6px;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <p style="text-align:center;margin:10px 0 0;color:var(--muted)">Visítanos — dirección ficticia. Haz clic en el mapa para más detalles.</p>
+    </section>
+
+    <section id="promo-video" class="promo-video" style="max-width:1200px;margin:22px auto;padding:16px;border-radius:12px;box-shadow:0 10px 30px rgba(16,24,40,0.12);background:linear-gradient(180deg,#08101a, #071218);color:#fff;">
+        <h2 style="text-align:center;margin:0 0 12px;font-size:1.35rem">🎬 Presentación de J-MnM — piece by piece</h2>
+        <div style="display:flex;justify-content:center;">
+            <video id="promoVideo" controls playsinline preload="metadata" style="width:100%;max-width:1100px;height:auto;border-radius:8px; background:#000;">
+                <source src="/video" type="video/mp4">
+                <source src="/video.mp4" type="video/mp4">
+                <source src="/videos/intro.mp4" type="video/mp4">
+                Tu navegador no soporta vídeo HTML5.
+            </video>
+        </div>
+    </section>
+
+    <main>
+    <section class="features">
+            <div class="feature">
+                <h3>Catálogo Completo</h3>
+                <p>Explora miles de sets actualizados de la API de Rebrickable.</p>
+            </div>
+            <div class="feature">
+                <h3>Gestión de Colección</h3>
+                <p>Controla qué sets tienes, cuáles son tus favoritos y cuántas piezas posees.</p>
+            </div>
+            <div class="feature">
+                <h3>Totalmente Personalizado</h3>
+                <p>Una herramienta diseñada por y para coleccionistas, sin distracciones de tienda.</p>
+            </div>
+        </section>
+
+        <section class="about" id="nosotros">
+                <h2>Sobre J-MnM</h2>
+                <p>J-MnM es una herramienta para coleccionistas que organiza tu inventario de sets de forma visual y práctica. piece by piece.</p>
+            </section>
+    </main>
+
+    <footer class="site-footer">
+        <div style="display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:12px 18px;color:var(--muted)">
+            <div>© 2025 J-MnM | Data por Rebrickable.</div>
+            <div style="display:flex;gap:12px;align-items:center">
+                <a href="https://wa.me/15551234567" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">WhatsApp</a>
+                <a href="https://www.instagram.com/j_mnm.official?igsh=MWVsZmVheWJibGZnZw==" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // --- CONFIGURACIÓN DEL CARRUSEL (cliente) ---
+    const API_SETS_COUNT = 6; // cuántos sets pedir al servidor
+    const VIDEO_PATH = 'videos/intro.mp4'; // coloca tu video de presentación aquí
+
+    const INTRO_MESSAGES = [
+        { title: "👋 Bienvenido a J-MnM", subtitle: "piece by piece — Organiza tu pasión por los sets LEGO.", buttonText: "Ver Catálogo", buttonLink: "catalogo.html", imgUrl: '1.png' },
+        { title: "✨ Nuevas Collections", subtitle: "Descubre sets exclusivos y curados para coleccionistas.", buttonText: "Explorar", buttonLink: "catalogo.html", imgUrl: '2.png' },
+        { title: "🛠️ Gestiona tu Inventario", subtitle: "Registra, etiqueta y controla tu colección sin esfuerzo.", buttonText: "Mi Colección", buttonLink: "coleccion.html", imgUrl: '3.png' },
+        { title: "🚚 Envíos Seguros", subtitle: "Opciones de envío y recogida para tu comodidad.", buttonText: "Cómo comprar", buttonLink: "carrito.html", imgUrl: '4.png' }
+    ];
+
+    function escapeHtml(s){ return s ? s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) : ''; }
+
+    async function fetchSetsFromServer(){
+        const res = await fetch(`/api/sets?count=${API_SETS_COUNT}`);
+        if(!res.ok){
+            const t = await res.text();
+            throw new Error('Server API error: '+res.status+' - '+t);
+        }
+        const data = await res.json();
+        return data.sets || [];
+    }
+
+    // --- LÓGICA DEL CARRUSEL ---
+    let slides = [];
+    let dots = [];
+    let index = 0;
+    let total = 0;
+    const carouselContainer = document.getElementById("main-carousel");
+
+    const showSlide = (i) => {
+        if (slides.length === 0) return;
+        // Pausar cualquier video anterior
+        const prevVideo = document.querySelector('.slide.active video');
+        if(prevVideo && !prevVideo.paused) try{ prevVideo.pause(); }catch(e){}
+
+        slides.forEach(s => s.classList.remove("active"));
+        dots.forEach(d => d.classList.remove("active"));
+        const el = slides[i];
+        if(!el) return;
+        el.classList.add("active");
+        dots[i].classList.add("active");
+        index = i;
+
+        // Si la slide actual tiene video, intentar reproducir
+        const v = el.querySelector('video');
+        if(v){
+            v.currentTime = 0;
+            v.muted = true; // autoplay-friendly
+            const p = v.play();
+            if(p && p.catch) p.catch(()=>{});
+        }
+    };
+
+    const nextSlide = () => { index = (index + 1) % total; showSlide(index); };
+    const prevSlide = () => { index = (index - 1 + total) % total; showSlide(index); };
+
+    function renderCarouselControls() {
+        const prevBtn = document.createElement('button');
+        prevBtn.className = 'nav-btn prev';
+        prevBtn.innerHTML = '&#10094;';
+        prevBtn.addEventListener('click', prevSlide);
+
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'nav-btn next';
+        nextBtn.innerHTML = '&#10095;';
+        nextBtn.addEventListener('click', nextSlide);
+
+        carouselContainer.appendChild(prevBtn);
+        carouselContainer.appendChild(nextBtn);
+
+        // Indicadores
+        const indicators = document.createElement('div');
+        indicators.className = 'indicators';
+        for (let i = 0; i < total; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'dot';
+            dot.addEventListener('click', () => showSlide(i));
+            indicators.appendChild(dot);
+            dots.push(dot);
+        }
+        carouselContainer.appendChild(indicators);
+
+        slides = Array.from(document.querySelectorAll('.slide'));
+        dots = Array.from(document.querySelectorAll('.dot'));
+    }
+
+    function loadCarouselSets() {
+        // Usamos únicamente slides locales (imágenes 1.png..4.png) con textos promocionales.
+        const allSlidesData = [...INTRO_MESSAGES];
+        total = allSlidesData.length;
+        carouselContainer.innerHTML = '';
+        allSlidesData.forEach(slideData => {
+            const el = document.createElement('div');
+            el.className = 'slide slide-image';
+            if(slideData.imgUrl) el.style.backgroundImage = `url('${slideData.imgUrl}')`;
+            el.innerHTML = `
+                <div class="overlay"></div>
+                <div class="slide-content">
+                    <h1>${slideData.title}</h1>
+                    <p>${slideData.subtitle}</p>
+                    ${slideData.buttonLink ? `<a href="${slideData.buttonLink}" class="btn primary-btn">${slideData.buttonText}</a>` : ''}
+                </div>
+            `;
+            carouselContainer.appendChild(el);
+        });
+        renderCarouselControls();
+        showSlide(0);
+        setInterval(nextSlide, 6000);
+    }
+
+    // Inicialización
+    document.addEventListener('DOMContentLoaded', loadCarouselSets);
+    </script>
+    <script src="cart-utils.js"></script>
+    <script>
+(function updateCartBadge(){
+    const cart = JSON.parse(localStorage.getItem('shoppingCart')) || {};
+    const count = Object.keys(cart).length;
+    document.querySelectorAll('#cart-count').forEach(el => el.innerText = count);
+})();
+window.addEventListener('storage', ()=>{
+    const cart = JSON.parse(localStorage.getItem('shoppingCart')) || {};
+    const count = Object.keys(cart).length;
+    document.querySelectorAll('#cart-count').forEach(el => el.innerText = count);
+});
+</script>
+</body>
+</html>
+

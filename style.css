@@ -1,0 +1,825 @@
+/* =========================================================================
+   STYLE.CSS - Estilos Globales para BrickMaster (Index, Catálogo, Colección, Usuario, Detalles)
+   ========================================================================= */
+/*
+  STYLE.CSS - Estilos Globales para J-MnM (Index, Catálogo, Colección, Usuario, Detalles)
+*/
+    --bg: #0f1724;
+    --card: #0b1220;
+    --accent: #ffcc00; /* Amarillo/Dorado para acentos */
+    --muted: #94a3b8; /* Gris azulado para textos secundarios */
+    --primary-btn: linear-gradient(90deg, #0ea5e9, #7c3aed); /* Degradado Azul/Púrpura */
+    --glass: rgba(255, 255, 255, 0.04); /* Fondo para elementos transparentes/piezas */
+    --radius: 14px;
+    font-family: "Poppins", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background: linear-gradient(180deg, #071025 0%, #08142a 100%);
+    color: #e6eef8;
+    min-height: 100vh;
+    /* Espacio reservado para el sidebar fijo */
+    padding-left: 70px; 
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+  
+  /* --- SIDEBAR (Menú Lateral) --- */
+ /* =========================================================================
+   SIDEBAR - Barra de Navegación Fija y Estética
+   ========================================================================= */
+.sidebar {
+    height: 100vh;
+    width: 70px; /* Ancho fijo para solo mostrar iconos */
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    background: var(--card); /* Fondo oscuro de tarjeta */
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+    align-items: center;
+    transition: width 0.3s ease; /* Transición suave si se quisiera expandir, pero por ahora se mantiene fija */
+}
+
+.sidebar a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 15px 0;
+    text-decoration: none;
+    color: var(--muted); /* Iconos y texto inactivo en color gris sutil */
+    text-align: center;
+    font-size: 0.75rem; /* Letra pequeña bajo el icono */
+    transition: color 0.2s, background-color 0.2s;
+    position: relative;
+    overflow: hidden; /* Asegura que la sombra activa se vea bien */
+}
+
+/* Estilo para el ítem activo */
+.sidebar a.active {
+    color: var(--accent); /* Color de acento para el icono y texto activo */
+    font-weight: 700;
+}
+
+/* Efecto estético para el ítem activo: línea y sombra */
+.sidebar a.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px; /* Línea de color de acento a la izquierda */
+    background: var(--accent);
+    border-radius: 0 4px 4px 0;
+}
+
+/* Hover effect */
+.sidebar a:hover {
+    color: #e6eef8; /* Blanco brillante al pasar el ratón */
+    background: rgba(255, 255, 255, 0.05); /* Ligero fondo oscuro */
+}
+
+/* Estilos de los iconos SVG */
+.sidebar a svg {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 3px;
+    /* El color se hereda del 'a' padre */
+}
+
+.sidebar .badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    /* Estilo del badge ya definido en el CSS, si existe */
+}
+  
+  /* --- HEADER / Títulos --- */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 28px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+  .brand {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: var(--primary-btn);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #081228;
+  }
+  .title {
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  main {
+    padding: 18px 28px 80px;
+  }
+  
+  /* --- ELEMENTOS DE FORMULARIO/BOTONES GENERALES --- */
+  input[type="search"],
+  input[type="number"],
+  select,
+  textarea { 
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--card);
+    color: inherit;
+    margin-top: 4px;
+  }
+  .btn {
+    background: var(--accent);
+    color: #081228;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+  }
+  .btn:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .btn.ghost {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .tiny-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .tiny-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  /* --- DISEÑO GENERAL DE LAYOUT (GRID) --- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
+  }
+  
+  /* --- ESTILOS DE LISTAS/CONTROLES (CATÁLOGO Y COLECCIÓN) --- */
+  .controls {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 12px;
+    border-radius: var(--radius);
+  }
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 100px;
+  }
+  .control-group label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .search {
+    flex: 1;
+    min-width: 250px;
+  }
+  .search-input-group {
+    display: flex;
+    gap: 8px;
+  } 
+  .theme-list {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .theme-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 8px 10px;
+    border-radius: 10px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .theme-btn.active {
+    background: var(--primary-btn);
+    color: #fff;
+    border-color: transparent;
+  }
+  .imgwrap {
+    height: 170px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .product-name {
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .product-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  .price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .collection-status {
+    font-weight: 800;
+    color: #10b981;
+  }
+  .pager {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 14px;
+  }
+  .note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  
+  /* =========================================================================
+     ESTILOS ESPECÍFICOS DE INDEX.HTML (CARRUSEL)
+     ========================================================================= */
+  .carousel {
+    position: relative;
+    width: 100%;
+    height: 90vh; /* Ajustado para mejor visualización */
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 0.8s ease-in-out;
+    opacity: 0;
+  }
+  .slide.active {
+    opacity: 1;
+  }
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  .slide-content {
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 10;
+    max-width: 80%;
+  }
+  .slide-content h1 {
+    font-size: 4em;
+    color: #fff;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+  }
+  .slide-content p {
+    font-size: 1.5em;
+    color: var(--muted);
+    margin-bottom: 25px;
+  }
+  .slide-content .btn {
+    font-size: 18px;
+    padding: 12px 25px;
+  }
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    z-index: 20;
+    font-size: 20px;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-btn.prev {
+    left: 20px;
+  }
+  .nav-btn.next {
+    right: 20px;
+  }
+  .indicators {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    gap: 10px;
+  }
+  .dot {
+    height: 10px;
+    width: 10px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  .dot.active {
+    background-color: var(--accent);
+  }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 40px 0;
+  }
+  .feature {
+    background: var(--card);
+    padding: 25px;
+    border-radius: var(--radius);
+    text-align: center;
+  }
+  .feature h3 {
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .about {
+      padding: 20px 0;
+      text-align: center;
+  }
+  .about h2 {
+      color: #fff;
+      margin-bottom: 15px;
+  }
+  footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: auto;
+      color: var(--muted);
+      font-size: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  /* =========================================================================
+     ESTILOS ESPECÍFICOS DE DETALLES.HTML
+     ========================================================================= */
+  .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 15px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .detail-container {
+      display: flex;
+      gap: 30px;
+      margin-top: 20px;
+  }
+  .set-image-col {
+      /* Estilos extraídos de detalles.html */
+      flex: 0 0 350px; 
+      text-align: center;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+  }
+  .set-image-col img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px; 
+  }
+  .set-details-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+  }
+  .stat-box-grid {
+      /* Estilos extraídos de detalles.html */
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+  }
+  .stat-box {
+      /* Estilos extraídos de detalles.html */
+      background: var(--card);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .stat-box .value {
+      /* Estilos extraídos de detalles.html */
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+  }
+  .stat-box .label {
+      /* Estilos extraídos de detalles.html */
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+  }
+  
+  /* Estilos para el inventario de piezas (en detalles.html) */
+  .parts-list {
+      max-height: 500px;
+      overflow-y: auto;
+      padding-right: 10px;
+      background: var(--card);
+      border-radius: 10px;
+      padding: 10px;
+  }
+  .parts-item {
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+  }
+  .parts-item:last-child {
+      border-bottom: none;
+  }
+  .part-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      margin-right: 15px;
+      border-radius: 4px;
+      background: var(--glass);
+  }
+  .part-details {
+      flex: 1;
+      font-size: 14px;
+  }
+  .part-details .name {
+      font-weight: 600;
+  }
+  .part-details .info {
+      font-size: 12px;
+      color: var(--muted);
+  }
+  .part-qty {
+      font-weight: 700;
+      color: var(--accent);
+  }
+  
+  /* Media Query para Detalles (móvil) */
+  @media (max-width: 800px) { 
+      .detail-container { flex-direction: column; } 
+      .set-image-col { flex: 0 0 auto; } 
+  }
+  
+  /* =========================================================================
+     ESTILOS ESPECÍFICOS DE USUARIO.HTML
+     ========================================================================= */
+  .profile-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background: var(--card);
+      border-radius: var(--radius);
+  }
+  .profile-header {
+      text-align: center;
+      margin-bottom: 30px;
+  }
+  .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border: 3px solid var(--accent);
+  }
+  .profile-header h1 {
+      color: #fff;
+      font-size: 28px;
+      margin-bottom: 5px;
+  }
+  .profile-header p {
+      color: var(--muted);
+  }
+  .profile-section {
+      margin-bottom: 25px;
+  }
+  .profile-section label {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 2px;
+      margin-top: 10px;
+  }
+  .profile-section .value {
+      font-size: 16px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: block;
+  }
+  .profile-stats {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      margin-top: 20px;
+      padding: 15px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .profile-stats div {
+      flex: 1;
+  }
+  .profile-stats .count {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent);
+  }
+  .profile-stats .label {
+      font-size: 12px;
+      color: var(--muted);
+  }
+  
+
+  /* -------------------------------------------------------------------------
+     Reglas migradas desde `index.html` (bloque <style> removido de index.html)
+     ------------------------------------------------------------------------- */
+  .moved-index-message {
+    text-align: center;
+    padding-top: 40vh;
+    color: white;
+  }
+
+  /* Navegación del carrusel (extraído desde index.html) */
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 2em;
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 0.3s;
+    border-radius: 5px;
+  }
+  .nav-btn:hover { background: var(--accent); }
+  .nav-btn.prev { left: 10px; }
+  .nav-btn.next { right: 10px; }
+
+  .indicators { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 8px; }
+  .dot { height: 12px; width: 12px; background-color: rgba(255,255,255,0.4); border-radius: 50%; display: inline-block; cursor: pointer; transition: background-color 0.3s, transform 0.3s; }
+  .dot.active { background-color: var(--accent); transform: scale(1.2); }
+
+  .slide-content h1 { font-size: 3.5em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+  .slide-content p { font-size: 1.5em; margin-bottom: 30px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); }
+  .slide-content .btn { font-size: 1.1em; padding: 12px 25px; font-weight: 700; }
+
+  /* -------------------------------------------------------------------------
+    Reglas migradas desde `usuario.html` (bloque <style> removido de usuario.html)
+    ------------------------------------------------------------------------- */
+  .profile-container { display: grid; grid-template-columns: 1fr; gap: 30px; max-width: 1200px; margin: 0 auto; }
+  .profile-header { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 20px; border-bottom: 2px solid var(--border-color); }
+  .avatar-wrapper { position: relative; width: 160px; height: 160px; margin-bottom: 15px; }
+  .avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 6px solid var(--accent); box-shadow: 0 0 0 4px var(--bg-main); }
+  .change-avatar-btn { position: absolute; bottom: 0; right: 0; background: var(--accent); color: white; border: 3px solid var(--bg-main); border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color 0.2s; line-height: 1; font-size: 1.2em; }
+  .change-avatar-btn:hover { background: var(--accent-light); }
+  .profile-stats { display: flex; justify-content: space-around; background: var(--bg-alt); padding: 25px 15px; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  .profile-stats > div { flex: 1; padding: 0 15px; border-right: 1px solid var(--border-color); }
+  .profile-stats > div:last-child { border-right: none; }
+  .profile-stats .count { display: block; font-size: 3em; font-weight: 900; color: var(--accent); line-height: 1; }
+  .profile-stats .label { font-size: 1em; color: var(--muted); margin-top: 5px; }
+  .profile-section { background: var(--bg-alt); padding: 30px; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+  .section-title { margin-top: 0; margin-bottom: 25px; border-left: 5px solid var(--accent); padding-left: 10px; padding-bottom: 0; border-bottom: none; font-size: 1.6em; font-weight: 700; }
+  .profile-section label { display: block; font-weight: 700; margin-top: 20px; margin-bottom: 8px; color: var(--text-color); }
+  .profile-section input[type="text"], .profile-section textarea { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--input-bg); color: var(--text-color); box-sizing: border-box; font-family: inherit; font-size: 1em; transition: border-color 0.2s, box-shadow 0.2s; }
+  .profile-section input:focus, .profile-section textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.4); outline: none; }
+  .profile-section .value { display: inline-block; background: var(--bg-main); color: var(--muted); font-family: monospace; font-size: 0.9em; padding: 10px; border-radius: 8px; width: 100%; box-sizing: border-box; border: 1px dashed var(--border-color); }
+  .chat-widget { display: flex; flex-direction: column; height: 400px; border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; box-shadow: inset 0 0 8px rgba(0,0,0,0.05); }
+  .chat-header { background: var(--accent); color: white; padding: 15px; font-weight: 700; }
+  .chat-messages { flex-grow: 1; padding: 15px; overflow-y: auto; background: var(--input-bg); }
+  .chat-input { display: flex; padding: 10px; border-top: 1px solid var(--border-color); background: var(--bg-alt); }
+  .chat-input input { flex-grow: 1; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; margin-right: 10px; background: white; }
+  .chat-input .btn { padding: 0 15px; font-size: 1em; }
+  .message { padding: 8px 12px; border-radius: 15px; max-width: 85%; margin-bottom: 10px; line-height: 1.4; font-size: 0.9em; }
+  .message.bot { background-color: var(--bg-main); border: 1px solid var(--border-color); margin-right: auto; color: var(--text-color); }
+  .message.user { background-color: #a7f3d0; color: #065f46; margin-left: auto; }
+  .support-links { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .support-links a { display: flex; align-items: center; justify-content: center; width: 100%; padding: 12px 15px; text-align: center; border-radius: 8px; color: white !important; font-weight: 600; transition: opacity 0.2s; }
+  .support-links a:hover { opacity: 0.9; }
+  .support-links .whatsapp { background: #25D366; }
+  .support-links svg { margin-right: 8px; }
+  @media (min-width: 1024px) { .profile-container { grid-template-columns: 3fr 2fr; } .profile-header { grid-column: 1 / 3; } .profile-stats { grid-column: 1 / 3; } .profile-section:nth-of-type(1) { grid-column: 1 / 2; } .profile-section:nth-of-type(2) { grid-column: 2 / 3; grid-row: 3 / span 1; } }
+
+  /* Utilidades para migración de estilos inline en usuario.html */
+  .hidden-input { display: none !important; }
+  .btn-full { margin-top: 25px; width: 100%; padding: 12px; }
+  .muted-small { font-size: 0.9em; color: var(--muted); margin-bottom: 15px; }
+  .section-heading-border { margin-top: 25px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
+
+  /* -------------------------------------------------------------------------
+    Reglas migradas desde `coleccion.html` (bloque <style> removido de coleccion.html)
+    ------------------------------------------------------------------------- */
+  .product-card-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-color); }
+  .product-card-actions .actions-right { display: flex; gap: 6px; align-items: center; }
+  .fav-btn { font-size: 1.2em; line-height: 1; width: 34px; height: 34px; padding: 0; border-radius: 50%; background: var(--bg-main); color: var(--muted); border: 1px solid var(--border-color); transition: all 0.2s; }
+  .fav-btn:hover { background: var(--bg-alt); }
+  .fav-btn.is-favorite { color: #facc15; border-color: #facc15; background: rgba(250,204,21,0.1); }
+  .remove-btn { background: #ef4444; color: white; font-weight: 600; padding: 8px 12px; }
+  .detail-link { background: var(--input-bg); color: var(--text-color); padding: 8px 12px; }
+  .card .price-row { display: none; }
+  .card { padding-bottom: 10px; }
+
+  /* Utilities for inline replacements */
+  .logo-accent { background: #10b981; }
+  .select-150 { width: 150px; }
+  .select-120 { width: 120px; }
+  .mb-15 { margin-bottom: 15px; }
+  .note.mt-20 { margin-top: 20px; }
+  .grid-full-col { grid-column: 1 / -1; }
+  .center-muted { color: var(--muted); text-align: center; margin-top: 30px; }
+  .link-clean { text-decoration: none; color: inherit; }
+  .card-img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; }
+  .collection-status-small { font-size: 14px; font-weight: 700; }
+
+  /* -------------------------------------------------------------------------
+    Utilidades para `catalogo.html`
+    ------------------------------------------------------------------------- */
+  .flex-grow-1 { flex-grow: 1; }
+  .select-160 { width: 160px; }
+  .align-self-end { align-self: flex-end; }
+  .status-present { color: #10b981; }
+  .status-absent { color: var(--muted); }
+  .price { font-weight: 700; }
+
+  /* -------------------------------------------------------------------------
+    Reglas migradas desde `carrito.html` (bloque <style> removido de carrito.html)
+    ------------------------------------------------------------------------- */
+  #cart-container { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; max-width: 1200px; margin: 0 auto; padding: 20px 0; }
+  .cart-items { background: var(--bg-alt); padding: 20px; border-radius: 12px; }
+  .cart-item { display: flex; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border-color); transition: background-color 0.2s; }
+  .cart-item:last-child { border-bottom: none; }
+  .cart-item-info { flex-grow: 1; padding: 0 15px; }
+  .cart-item h3 { margin: 0 0 5px 0; font-size: 1.2em; }
+  .cart-item img, .cart-img { width: 80px; height: 80px; object-fit: contain; background: white; border-radius: 8px; padding: 5px; }
+  .cart-quantity-controls { display: flex; align-items: center; gap: 5px; }
+  .cart-quantity-controls input { width: 50px; text-align: center; padding: 5px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--input-bg); }
+  .item-price { font-weight: bold; color: var(--text-color); min-width: 100px; text-align: right; }
+  .cart-summary { background: var(--bg-alt); padding: 30px; border-radius: 12px; height: fit-content; position: sticky; top: 100px; }
+  .summary-line { display: flex; justify-content: space-between; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px dashed var(--border-color); }
+  .summary-total { font-size: 1.5em; font-weight: bold; color: var(--accent); border-top: 2px solid var(--accent); padding-top: 15px; margin-top: 20px; }
+  .checkout-btn { width: 100%; margin-top: 20px; padding: 15px; }
+
+  @media (max-width: 768px) { #cart-container { grid-template-columns: 1fr; } .cart-summary { position: static; } }
+
+  /* Utilities */
+  .cart-empty-message { text-align: center; padding: 50px; }
+  .danger-btn { background: #ef4444; color: white; }
+
+  .no-margin { margin: 0 !important; }
+
+  /* Modal de pago simulado */
+  .modal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(2,6,23,0.6); z-index: 400; }
+  .modal.open { display: flex; }
+  .modal-box { background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); padding: 22px; border-radius: 12px; width: 360px; text-align: center; box-shadow: 0 10px 30px rgba(2,6,23,0.6); color: #e6eef8; }
+  .spinner { width: 48px; height: 48px; border-radius: 50%; margin: 8px auto 6px; border: 5px solid rgba(255,255,255,0.06); border-top-color: var(--accent); animation: spin 1s linear infinite; display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Small tweaks for cart form inputs */
+  #shipping-select, #payment-method, #card-number, #card-exp, #card-cvv, #card-name {
+    width: 100%; padding: 8px 10px; border-radius: 8px; margin-top: 6px; border: 1px solid rgba(255,255,255,0.06); background: var(--card); color: inherit;
+  }
+  #card-fields input { box-sizing: border-box; }
+
+  /* Pulido visual del carrito */
+  .cart-items { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding: 18px; border-radius: 12px; }
+  .cart-item { display: grid; grid-template-columns: 90px 1fr 140px 80px; gap: 12px; align-items: center; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.03); margin-bottom: 10px; }
+  .cart-item img { width: 80px; height: 80px; object-fit: contain; background: #fff; border-radius: 8px; padding: 6px; }
+  .cart-item-info h3 { margin: 0 0 6px 0; font-size: 1.05em; }
+  .cart-item-info p { margin: 0; color: var(--muted); font-size: 13px; }
+  .cart-quantity-controls { display: flex; align-items: center; gap: 8px; justify-content: flex-start; }
+  .cart-quantity-controls .qty-btn { width: 34px; height: 34px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; border: none; cursor: pointer; background: rgba(255,255,255,0.03); color: #fff; font-weight: 700; }
+  .cart-quantity-controls input { width: 58px; padding: 6px 8px; border-radius: 8px; text-align: center; }
+  .item-price { font-weight: 800; font-size: 1.05em; text-align: right; color: var(--accent); }
+  .cart-item .remove-btn { background: transparent; border: none; color: var(--muted); cursor: pointer; }
+
+  /* Summary card visual */
+  .cart-summary { background: linear-gradient(180deg, rgba(14,21,34,0.6), rgba(6,10,18,0.6)); border-radius: 12px; padding: 18px; color: #e6eef8; border: 1px solid rgba(255,255,255,0.03); }
+  .summary-line { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .summary-total { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:1.2em; }
+  .primary-btn { background: linear-gradient(90deg,#06b6d4,#7c3aed); color: #071228; padding: 12px; border-radius: 10px; border: none; font-weight: 800; }
+  .primary-btn:hover { opacity: 0.95; }
+
+  /* Receipt inside modal */
+  .receipt { text-align:left; margin-top:12px; font-size:14px; color: var(--muted); }
+  .receipt .order-id { font-weight: 800; color: var(--accent); margin-bottom:8px; }
+  .receipt .line { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed rgba(255,255,255,0.03); }
+  .modal .print-btn { margin-top:12px; display:inline-block; background: var(--accent); color:#081228; padding:8px 12px; border-radius:8px; font-weight:800; }
+
+  /* Responsive adjustments */
+  @media (max-width: 900px){
+    #cart-container { grid-template-columns: 1fr; padding: 12px; }
+    .cart-item { grid-template-columns: 80px 1fr 100px; }
+    .cart-item .item-price { grid-column: 3 / 4; text-align: right; }
+  }
+
+  /* -------------------------------------------------------------------------
+    Utilidades y clases para `detalles.html` inline styles
+    ------------------------------------------------------------------------- */
+  .image-placeholder { width: 100%; height: 300px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+  .set-name-display { margin-top: 15px; text-align: center; }
+  .stat-box-full { grid-column: 1 / -1; }
+  .accent-ghost { color: var(--accent); border-color: var(--accent); text-align: center; }
+  .flex-between { display:flex; justify-content: space-between; }
+  .gap-10 { gap: 10px; }
+  .mt-15 { margin-top: 15px; }
+  .flex-1 { flex: 1; }
+  .text-red { color: red; }
+  .part-img-circle { border-radius: 50%; }
+  .fw-700 { font-weight: 700; }
+  .part-qty-large { font-size: 1.2em; }
+  .mt-25 { margin-top: 25px; }
+
+  /* Background helper for minifig items (used in detalles.html) */
+  .minifig-bg { background: var(--bg-alt); }
+  .full-width { width: 100%; }
+
+

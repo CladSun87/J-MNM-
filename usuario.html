@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Perfil — J-MnM</title>
+    <link rel="stylesheet" href="style.css"> 
+    
+</head>
+<body>
+
+    <div class="sidebar">
+    <a href="index.html" class="active-index">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 9v11h6v-6h6v6h6V9z"/></svg>
+        <span class="label-text">Inicio</span>
+    </a>
+    <a href="catalogo.html" class="active-catalogo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 14h16V8H4v10zM9 10h6v6H9z"/></svg>
+        <span class="label-text">Catálogo</span>
+    </a>
+    <a href="coleccion.html" class="active-coleccion">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 2v2H4v7h12v-2h7v2h-2v7H9v2h2v-2h7v-7h-7v2H4V2z"/></svg>
+        <span class="label-text">Colección</span>
+    </a>
+    <a href="detalles.html" class="active-detalles">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <span class="label-text">Detalles</span>
+    </a>
+    <a href="carrito.html" class="active-carrito">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM17 18c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zm-8.8-5h10.4l3.1-7H5.2L4.7 4H2v2h2.2l2.1 5-1.7 3.2c-.28.53-.42 1.15-.42 1.78C4.2 16.99 5 18 6.5 18H17v-2H6.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5H17l2-4H7.9l-1.6 3z"/></svg>
+        <span class="label-text">Mi Carrito <span id="cart-count" class="badge">0</span></span>
+    </a>
+    <a href="usuario.html" class="active-usuario">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.88 6-3.88s5.97 1.89 6 3.88c-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+        <span class="label-text">Mi Perfil</span>
+    </a>
+</div>
+
+<script>
+    // 1. Obtiene el nombre del archivo actual (ej: 'catalogo.html')
+    // y lo limpia para usarlo como identificador.
+    const activePageID = window.location.pathname.split('/').pop().replace('.html', '');
+    
+    // 2. Construye el selector de clase basándose en el identificador (ej: '.active-catalogo')
+    const selector = `.active-${activePageID}`;
+
+    // 3. Busca el enlace correspondiente en la barra lateral.
+    const activeLink = document.querySelector(selector);
+    
+    // 4. Si lo encuentra, le agrega la clase 'active' para aplicar los estilos de énfasis.
+    if (activeLink) {
+        activeLink.classList.add('active');
+    }
+</script>
+
+    <header>
+        <div class="brand">
+            <div class="logo">USER</div>
+            <div>
+                <div class="title">Mi Perfil de Constructor</div>
+                <div class="subtitle">Gestiona tu información y ve tus estadísticas.</div>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <div class="profile-container" id="profileContainer">
+            
+            <div class="profile-header">
+                <div class="avatar-wrapper">
+                    <img src="https://via.placeholder.com/150/0ea5e9/FFFFFF?text=A" alt="Avatar del Usuario" class="avatar" id="currentAvatar">
+                    
+                    <input type="file" id="avatarUpload" accept="image/*" class="hidden-input">
+                    
+                    <button class="change-avatar-btn" id="changeAvatarBtn" title="Cambiar Avatar">
+                        <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path fill-rule="evenodd" d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.121-1.121A.5.5 0 0011 3H9a.5.5 0 00-.354.146L7.293 4.586A1 1 0 016.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"></path></svg>
+                    </button>
+                </div>
+
+                <h1 id="username">Constructor Asombroso</h1>
+                <p id="email">usuario@j-mnm.com</p>
+            </div>
+
+            <div class="profile-stats">
+                <div>
+                    <span class="count" id="totalSets">0</span>
+                    <span class="label">Sets Únicos</span>
+                </div>
+                <div>
+                    <span class="count" id="totalParts">0</span>
+                    <span class="label">Piezas Estimadas</span>
+                </div>
+                <div>
+                    <span class="count" id="totalFavorites">0</span>
+                    <span class="label">Sets Favoritos</span>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h2 class="section-title">Información de la Cuenta</h2>
+                <label>Token de la API (Rebrickable)</label>
+                <span class="value" id="apiToken">1e6240a0d3dc2d161d3463cf24e830a8</span>
+
+                <label for="displayName">Nombre público</label>
+                <input type="text" id="displayName" value="Constructor Asombroso">
+
+                <label for="bio">Biografía</label>
+                <textarea id="bio" rows="4" placeholder="Cuéntanos sobre tu pasión por LEGO..."></textarea>
+                
+                <button class="btn primary-btn btn-full" id="saveProfile">Guardar Cambios</button>
+            </div>
+
+            <div class="profile-section" id="supportSection">
+                <h2 class="section-title">💬 Soporte y Herramientas</h2>
+                
+                <p class="muted-small">Pregúntale a **BrickBot** sobre sets, temas o ideas de construcción.</p>
+                
+                <div class="chat-widget">
+                    <div class="chat-header">BrickBot (Asistente LEGO)</div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot">¡Hola! Soy BrickBot. Pregúntame sobre cualquier set de LEGO o cómo gestionar tu colección.</div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Escribe un mensaje..." />
+                        <button class="btn tiny-btn" id="sendChat">Enviar</button>
+                    </div>
+                </div>
+
+                <h3 class="section-heading-border">Contacto Directo</h3>
+                <p class="muted-small">¿Necesitas ayuda urgente con tu cuenta? Contáctanos.</p>
+
+                <div class="support-links">
+                    <a href="https://wa.me/525512345678?text=Hola,%20necesito%20soporte%20con%20J-MnM" 
+                        target="_blank" class="whatsapp">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.477 2 12c0 3.189 1.309 6.062 3.428 8.11l-.815 2.518 2.651-.784c1.942 1.066 4.14 1.637 6.736 1.637C17.523 22 22 17.523 22 12S17.523 2 12 2zm3.832 14.832c-.104-.188-.415-.296-.867-.502-.452-.207-2.673-1.31-3.088-1.458-.415-.148-.716-.222-1.017.222-.302.445-1.17 1.458-1.428 1.758-.257.3-.514.333-.956.111-.442-.222-1.867-.687-3.558-2.193-.526-.474-.881-1.056-1.168-1.547-.287-.49-.03-1.111.258-1.388.257-.257.568-.445.768-.667.2-.222.268-.415.402-.693.133-.277.067-.527-.037-.749-.104-.222-.867-2.08-.12-2.316.746-.237 1.313-.37 1.782-.477.469-.108.995-.036 1.378.89.383.926.313 2.158.209 2.458-.104.3-.277.667-.508.89-.23.222-.477.408-.707.671-.23.264-.477.52-.218.962.258.442.816 1.341 1.769 1.831.953.491 1.764.671 2.066.756.302.085.495.056.848-.166.353-.223 1.137-.461 1.457-.647.32-.185.572-.11.83.332.258.442.258 1.294.053 1.666-.104.187-.415.296-.867.502z"/></svg>
+                        WhatsApp (Soporte)
+                    </a>
+                </div>
+
+            </div>
+            
+        </div>
+    </main>
+
+    <script>
+        // Funciones de utilidad
+        const fmt = (n) => n.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+        // Elementos del chat
+        const chatInput = document.getElementById('chatInput');
+        const sendButton = document.getElementById('sendChat');
+        const chatMessages = document.getElementById('chatMessages');
+
+        
+                // 1. FUNCIÓN PRINCIPAL DE LLAMADA AL SERVIDOR (MEJORADA)
+        const getBotResponse = async (message) => {
+            try {
+                // Dirección del servidor Node.js
+                const SERVER_URL = "http://localhost:3000/brickbot"; 
+                
+                const res = await fetch(SERVER_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message })
+                });
+
+                // Si hay un error HTTP (4xx, 5xx)
+                if (!res.ok) {
+                    const errorData = await res.json();
+                    const errorMessage = errorData.reply || 'Error de procesamiento en el servidor.';
+                    return `❌ Error HTTP (${res.status}): ${errorMessage}`;
+                }
+                
+                const data = await res.json();
+                return data.reply;
+                
+            } catch (error) {
+                // Esto captura el error de conexión (ERR_CONNECTION_REFUSED)
+                console.error("Error de conexión:", error);
+                return "❌ ¡Error de conexión! Asegúrate de que el servidor Node.js esté activo en http://localhost:3000.";
+            }
+        };
+
+        // 2. Función de Renderizado
+        const renderMessage = (sender, text) => {
+            const msgEl = document.createElement('div');
+            msgEl.className = `message ${sender}`; 
+            msgEl.innerText = text;
+            chatMessages.appendChild(msgEl);
+            // Auto-scroll al final
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        };
+
+        // 3. Función de Envío (Controla el flujo de la conversación)
+        const sendMessage = async () => {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // Bloquear interfaz
+            chatInput.disabled = true;
+            sendButton.disabled = true;
+            sendButton.innerText = 'Enviando...';
+            
+            // 1. Mostrar mensaje del usuario
+            renderMessage('user', message);
+            chatInput.value = '';
+
+            // 2. Mostrar mensaje de "pensando..."
+            renderMessage('bot', "⏳ BrickBot está pensando...");
+
+            // 3. Obtener respuesta de la IA (esperar la promesa)
+            const botResponse = await getBotResponse(message);
+            
+            // 4. Reemplazar el mensaje de "pensando..." con la respuesta real
+            
+            // Eliminamos el mensaje de "pensando..." (el último hijo)
+            if (chatMessages.lastChild) {
+                 chatMessages.removeChild(chatMessages.lastChild);
+            }
+
+            // Mostramos la respuesta del bot (real o error)
+            renderMessage('bot', botResponse);
+            
+            // 5. Re-habilitar interfaz
+            chatInput.disabled = false;
+            sendButton.disabled = false;
+            sendButton.innerText = 'Enviar';
+            chatInput.focus();
+        };
+
+        // Inicial: muestra recomendaciones al cargar y establece enfoque
+        document.addEventListener('DOMContentLoaded', ()=>{
+            chatInput.placeholder = 'Pregunta a BrickBot (habla en español)';
+            chatInput.focus();
+        });
+
+        // Lógica de carga de estadísticas
+        const loadStats = () => {
+            const inventory = JSON.parse(localStorage.getItem('legoInventory')) || {};
+            let uniqueSetsCount = Object.keys(inventory).length;
+            let totalParts = 0;
+            let totalFavorites = 0;
+            
+            for (const setnum in inventory) {
+                const item = inventory[setnum];
+                // Usamos 300 piezas por set como la estimación vaga
+                totalParts += (item.qty || 1) * 300; 
+                if (item.isFavorite) {
+                    totalFavorites++;
+                }
+            }
+
+            document.getElementById('totalSets').innerText = fmt(uniqueSetsCount);
+            document.getElementById('totalParts').innerText = fmt(totalParts);
+            document.getElementById('totalFavorites').innerText = fmt(totalFavorites);
+        };
+        
+        // --- Lógica del Perfil (sin cambios mayores) ---
+
+        const handleAvatarChange = (event) => {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('currentAvatar').src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        const saveProfile = () => {
+            const displayName = document.getElementById('displayName').value.trim();
+            const bio = document.getElementById('bio').value.trim();
+            const avatarDataUrl = document.getElementById('currentAvatar').src;
+            
+            localStorage.setItem('userProfile', JSON.stringify({ 
+                displayName, 
+                bio, 
+                avatarDataUrl
+            }));
+            
+            document.getElementById('username').innerText = displayName || 'Constructor Asombroso';
+
+            const saveBtn = document.getElementById('saveProfile');
+            const originalText = saveBtn.innerText;
+            saveBtn.innerText = '¡Guardado!';
+            saveBtn.disabled = true;
+            setTimeout(() => {
+                saveBtn.innerText = originalText;
+                saveBtn.disabled = false;
+            }, 2000);
+        };
+        
+        const loadProfile = () => {
+            const profile = JSON.parse(localStorage.getItem('userProfile'));
+            if (profile) {
+                document.getElementById('displayName').value = profile.displayName || 'Constructor Asombroso';
+                document.getElementById('bio').value = profile.bio || '';
+                document.getElementById('username').innerText = profile.displayName || 'Constructor Asombroso';
+                
+                const defaultAvatar = "https://via.placeholder.com/150/0ea5e9/FFFFFF?text=A";
+                document.getElementById('currentAvatar').src = profile.avatarDataUrl || defaultAvatar;
+            }
+        };
+
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStats();
+            loadProfile();
+
+            // Asignar eventos
+            document.getElementById('saveProfile').addEventListener('click', saveProfile);
+            document.getElementById('sendChat').addEventListener('click', sendMessage);
+            document.getElementById('chatInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault(); 
+                    sendMessage();
+                }
+            });
+
+            // Lógica para el botón de subir avatar
+            document.getElementById('changeAvatarBtn').addEventListener('click', () => {
+                document.getElementById('avatarUpload').click();
+            });
+            document.getElementById('avatarUpload').addEventListener('change', handleAvatarChange);
+
+        });
+    </script>
+        <script>
+        (function updateCartBadge(){
+            const cart = JSON.parse(localStorage.getItem('shoppingCart')) || {};
+            const count = Object.keys(cart).length;
+            document.querySelectorAll('#cart-count').forEach(el => el.innerText = count);
+        })();
+        window.addEventListener('storage', ()=>{
+            const cart = JSON.parse(localStorage.getItem('shoppingCart')) || {};
+            const count = Object.keys(cart).length;
+            document.querySelectorAll('#cart-count').forEach(el => el.innerText = count);
+        });
+        </script>
+</body>
+</html>

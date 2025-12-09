@@ -1,0 +1,327 @@
+<!doctype html> 
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mi Colección — J-MnM</title>
+  <link rel="stylesheet" href="style.css"> 
+  
+</head>
+<body>
+  <div class="sidebar">
+    <a href="index.html" class="active-index">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 9v11h6v-6h6v6h6V9z"/></svg>
+        <span class="label-text">Inicio</span>
+    </a>
+    <a href="catalogo.html" class="active-catalogo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 14h16V8H4v10zM9 10h6v6H9z"/></svg>
+        <span class="label-text">Catálogo</span>
+    </a>
+    <a href="coleccion.html" class="active-coleccion">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 2v2H4v7h12v-2h7v2h-2v7H9v2h2v-2h7v-7h-7v2H4V2z"/></svg>
+        <span class="label-text">Colección</span>
+    </a>
+    <a href="detalles.html" class="active-detalles">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <span class="label-text">Detalles</span>
+    </a>
+    <a href="carrito.html" class="active-carrito">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM17 18c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zm-8.8-5h10.4l3.1-7H5.2L4.7 4H2v2h2.2l2.1 5-1.7 3.2c-.28.53-.42 1.15-.42 1.78C4.2 16.99 5 18 6.5 18H17v-2H6.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5H17l2-4H7.9l-1.6 3z"/></svg>
+        <span class="label-text">Mi Carrito <span id="cart-count" class="badge">0</span></span>
+    </a>
+    <a href="usuario.html" class="active-usuario">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.88 6-3.88s5.97 1.89 6 3.88c-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+        <span class="label-text">Mi Perfil</span>
+    </a>
+</div>
+
+<script>
+    // 1. Obtiene el nombre del archivo actual (ej: 'catalogo.html')
+    // y lo limpia para usarlo como identificador.
+    const activePageID = window.location.pathname.split('/').pop().replace('.html', '');
+    
+    // 2. Construye el selector de clase basándose en el identificador (ej: '.active-catalogo')
+    const selector = `.active-${activePageID}`;
+
+    // 3. Busca el enlace correspondiente en la barra lateral.
+    const activeLink = document.querySelector(selector);
+    
+    // 4. Si lo encuentra, le agrega la clase 'active' para aplicar los estilos de énfasis.
+    if (activeLink) {
+        activeLink.classList.add('active');
+    }
+</script>
+
+  <header>
+        <div class="brand">
+            <div class="logo logo-accent">MY</div>
+      <div>
+        <div class="title">Mis Sets de LEGO</div>
+        <div class="subtitle">Sets que has agregado a tu colección personal. J-MnM — piece by piece.</div>
+      </div>
+    </div>
+  </header>
+  
+  <main>
+    <div class="controls">
+      <div class="search control-group">
+        <label for="search">Buscar en mi Colección:</label>
+        <div class="search-input-group">
+          <input type="search" id="search" placeholder="Nombre o ID Set..." />
+          <button class="btn" id="search-btn">Buscar</button> 
+        </div>
+      </div>
+            <div class="control-group">
+        <label for="sort">Ordenar por:</label>
+                <select id="sort" class="ghost select-150">
+          <option value="name">Nombre (A-Z)</option>
+          <option value="-name">Nombre (Z-A)</option>
+          <option value="-year_released">Más recientes</option>
+          <option value="num_parts">Piezas (asc)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="filter_fav">Filtro:</label>
+                <select id="filter_fav" class="ghost select-120">
+          <option value="all">Mostrar todos</option>
+          <option value="fav">Solo favoritos</option>
+        </select>
+      </div>
+      <button class="btn" id="reload">Aplicar Filtros</button>
+    </div>
+
+    <div id="collectionStats" class="muted-small mb-15">Cargando estadísticas...</div>
+
+    <section class="grid" id="collectionGrid"></section>
+
+    <div class="note mt-20">Nota: La información de los sets se obtiene de la caché y de Rebrickable.</div>
+  </main>
+
+  <script>
+   const API_KEY = '1e6240a0d3dc2d161d3463cf24e830a8';
+    const BASE = 'https://rebrickable.com/api/v3/lego';
+
+    let inventory = JSON.parse(localStorage.getItem('legoInventory')) || {}; 
+    let allSetsDetails = []; 
+
+    function fmt(n){return n.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
+    function saveInventory(){ 
+        localStorage.setItem('legoInventory', JSON.stringify(inventory)); 
+    }
+    function escapeHtml(s){ return s ? s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) : ''; }
+
+    async function apiFetch(path){
+        const res = await fetch(BASE + path, {headers: {'Authorization': `key ${API_KEY}`}});
+        if(!res.ok){ throw new Error('API error: '+res.status); }
+        return res.json();
+    }
+
+    // Funciones de gestión de inventario
+    function removeSet(setnum){
+        if(confirm(`¿Estás seguro de que quieres QUITAR el set ${setnum} de tu colección?`)){
+            delete inventory[setnum];
+            saveInventory();
+            (async function(){ 
+                allSetsDetails = await fetchCollectionDetails(); 
+                filterAndRender(); 
+            })();
+        }
+    }
+
+    // FIX: Asegura que se re-renderice la grilla después de cambiar el favorito
+    function toggleFavorite(setnum){
+        if(!inventory[setnum]) return;
+        inventory[setnum].isFavorite = !inventory[setnum].isFavorite;
+        saveInventory();
+        // ESTO ASEGURA LA ACTUALIZACIÓN VISUAL
+        filterAndRender(); 
+    }
+
+    // 1. Carga los detalles de todos los sets en la colección
+    async function fetchCollectionDetails() {
+        const setNums = Object.keys(inventory);
+        if (setNums.length === 0) return [];
+
+        const promises = setNums.map(setnum => 
+            apiFetch(`/sets/${setnum}/`)
+            .catch(err => {
+                console.warn(`Error fetching details for set ${setnum}:`, err);
+                return null; 
+            })
+        );
+
+        const results = await Promise.all(promises);
+        
+        return results
+            .filter(set => set !== null) 
+            .map(set => ({
+                ...set, 
+                // Fusionamos con el estado de nuestro inventario local
+                ...inventory[set.set_num],
+                full_num_parts: set.num_parts,
+                isInCollection: true 
+            }));
+    }
+
+    // 2. Filtra, ordena y renderiza los sets
+    function filterAndRender() {
+        const grid = document.getElementById('collectionGrid');
+        grid.innerHTML = '<div class="grid-full-col">Aplicando filtros...</div>';
+        
+        const q = document.getElementById('search').value.toLowerCase().trim();
+        const sortKey = document.getElementById('sort').value;
+        const filterFav = document.getElementById('filter_fav').value;
+        const isDescending = sortKey.startsWith('-');
+        const actualSortKey = isDescending ? sortKey.substring(1) : sortKey;
+
+        // FILTRADO
+        let filteredSets = allSetsDetails.filter(set => {
+            const matchesSearch = set.name.toLowerCase().includes(q) || set.set_num.toLowerCase().includes(q);
+            const matchesFav = filterFav === 'all' || (filterFav === 'fav' && set.isFavorite);
+            return matchesSearch && matchesFav;
+        });
+
+        // ORDENAMIENTO
+        filteredSets.sort((a, b) => {
+            const valA = a[actualSortKey] || (actualSortKey === 'name' ? '' : -Infinity);
+            const valB = b[actualSortKey] || (actualSortKey === 'name' ? '' : -Infinity);
+            
+            if (actualSortKey === 'name') {
+                 const comparison = valA.localeCompare(valB);
+                 return isDescending ? -comparison : comparison;
+            }
+
+            if (valA < valB) return isDescending ? 1 : -1;
+            if (valA > valB) return isDescending ? -1 : 1;
+            return 0;
+        });
+
+        // RENDERIZADO
+        if(filteredSets.length === 0){
+            grid.innerHTML = `<div class="grid-full-col center-muted">No se encontraron sets en tu colección que coincidan con los filtros.</div>`;
+        } else {
+            renderCollectionGrid(filteredSets);
+        }
+        
+        updateStats(filteredSets);
+    }
+
+    function updateStats(sets) {
+        let uniqueSetsCount = sets.length;
+        let estimatedParts = sets.reduce((sum, set) => sum + (set.full_num_parts || 0), 0);
+        
+        document.getElementById('collectionStats').innerHTML = `
+            Mostrando **${uniqueSetsCount} sets únicos** | Piezas estimadas: **${fmt(estimatedParts)}**
+        `;
+    }
+
+
+    function renderCollectionGrid(sets) {
+        const grid = document.getElementById('collectionGrid');
+        grid.innerHTML = '';
+        
+        sets.forEach(set => {
+            // SVG de estrella para el botón de favorito
+            const favIconSvg = `
+                <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.694h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118l-2.8-2.034c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.694l1.07-3.292z"/>
+                </svg>
+            `;
+            const el = document.createElement('article'); el.className='card';
+            
+            el.innerHTML = `
+            <a href="detalles.html?set_num=${set.set_num}" class="link-clean">
+                <div class='imgwrap'>
+                    <img src='${set.set_img_url || ''}' alt='${escapeHtml(set.name)}' class='card-img'/>
+                </div>
+            </a>
+            <h4 class='product-name'>
+                 <a href="detalles.html?set_num=${set.set_num}" class="link-clean">${escapeHtml(set.name)}</a>
+            </h4>
+            <p class='product-desc'>
+                ID Set: ${set.set_num || '—'} 
+                <br>Año: ${set.year_released || '—'} • Piezas: **${fmt(set.full_num_parts) || '—'}**
+            </p>
+            
+            <div class='product-card-actions'>
+                <div class='collection-status collection-status-small'>En Colección</div>
+                <div class='actions-right'>
+                    <button class='tiny-btn fav-btn ${set.isFavorite ? 'is-favorite' : ''}' data-setnum='${set.set_num}' title="Marcar como Favorito">
+                        ${favIconSvg}
+                    </button>
+                    <button class='tiny-btn remove-btn' data-setnum='${set.set_num}' title="Quitar Set de Colección">Quitar</button>
+                    <button class='tiny-btn addcart-btn' data-setnum='${set.set_num}' data-name='${escapeHtml(set.name)}' data-img='${set.set_img_url || ''}' data-parts='${set.full_num_parts || 0}'>Añadir al Carrito</button>
+                    <a href="detalles.html?set_num=${set.set_num}" class='tiny-btn detail-link' title="Ver detalles del Set">Detalles</a>
+                </div>
+            </div>
+            `;
+            grid.appendChild(el);
+        });
+
+        // Adjuntar eventos de botones
+        document.querySelectorAll('.remove-btn').forEach(b=>b.addEventListener('click',()=>{ removeSet(b.dataset.setnum); }));
+        document.querySelectorAll('.fav-btn').forEach(b=>b.addEventListener('click',()=>{ toggleFavorite(b.dataset.setnum); }));
+        // add to cart from collection
+        document.querySelectorAll('.addcart-btn').forEach(b=>b.addEventListener('click',(e)=>{
+            const ds = e.currentTarget.dataset;
+            const id = ds.setnum; const name = ds.name; const img = ds.img; const parts = parseInt(ds.parts||0,10);
+            const price = Math.max(9.99, Math.round(parts * 0.18 * 100)/100);
+            addToCart(id,name,price,img,parts);
+            e.currentTarget.innerText = 'Añadido ✓';
+            setTimeout(()=> e.currentTarget.innerText = 'Añadir al Carrito', 1200);
+        }));
+    }
+
+    // UI wiring
+    document.getElementById('reload').addEventListener('click', filterAndRender);
+    document.getElementById('search-btn').addEventListener('click', filterAndRender);
+    document.getElementById('sort').addEventListener('change', filterAndRender);
+    document.getElementById('filter_fav').addEventListener('change', filterAndRender);
+
+    // Enter en el campo de búsqueda
+    document.getElementById('search').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') { 
+            e.preventDefault(); 
+            filterAndRender();
+        }
+    });
+
+    // Init
+    (async function init(){ 
+        inventory = JSON.parse(localStorage.getItem('legoInventory')) || {};
+        const grid = document.getElementById('collectionGrid');
+        if (Object.keys(inventory).length === 0) {
+            grid.innerHTML = '<div class="grid-full-col center-muted">Tu colección está vacía. Ve al Catálogo para agregar sets.</div>';
+            document.getElementById('collectionStats').style.display = 'none';
+            document.querySelector('.controls').style.display = 'none';
+        } else {
+            grid.innerHTML = '<div class="grid-full-col">Cargando detalles de tu colección desde la API...</div>';
+            allSetsDetails = await fetchCollectionDetails(); 
+            filterAndRender();
+        }
+        })();
+    </script>
+    <script>
+    (function updateCartBadge(){
+        const cart = JSON.parse(localStorage.getItem('shoppingCart')) || {};
+        const count = Object.keys(cart).length;
+        document.querySelectorAll('#cart-count').forEach(el => el.innerText = count);
+    })();
+    window.addEventListener('storage', ()=>{
+        const cart = JSON.parse(localStorage.getItem('shoppingCart')) || {};
+        const count = Object.keys(cart).length;
+        document.querySelectorAll('#cart-count').forEach(el => el.innerText = count);
+    });
+    </script>
+    <script src="cart-utils.js"></script>
+    <footer class="site-footer">
+        <div style="display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:12px 18px;color:var(--muted)">
+            <div>© 2025 J-MnM | Data por Rebrickable.</div>
+            <div style="display:flex;gap:12px;align-items:center">
+                <a href="https://wa.me/15551234567" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">WhatsApp</a>
+                <a href="https://www.instagram.com/j_mnm.official?igsh=MWVsZmVheWJibGZnZw==" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Instagram</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="es"> 
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Detalles del Set — J-MnM</title>
+  <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+<div class="sidebar">
+    <a href="index.html" class="active-index">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 9v11h6v-6h6v6h6V9z"/></svg>
+        <span class="label-text">Inicio</span>
+    </a>
+    <a href="catalogo.html" class="active-catalogo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 14h16V8H4v10zM9 10h6v6H9z"/></svg>
+        <span class="label-text">Catálogo</span>
+    </a>
+    <a href="coleccion.html" class="active-coleccion">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 2v2H4v7h12v-2h7v2h-2v7H9v2h2v-2h7v-7h-7v2H4V2z"/></svg>
+        <span class="label-text">Colección</span>
+    </a>
+    <a href="detalles.html" class="active-detalles">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <span class="label-text">Detalles</span>
+    </a>
+    <a href="carrito.html" class="active-carrito">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM17 18c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zm-8.8-5h10.4l3.1-7H5.2L4.7 4H2v2h2.2l2.1 5-1.7 3.2c-.28.53-.42 1.15-.42 1.78C4.2 16.99 5 18 6.5 18H17v-2H6.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5H17l2-4H7.9l-1.6 3z"/></svg>
+        <span class="label-text">Mi Carrito <span id="cart-count" class="badge">0</span></span>
+    </a>
+    <a href="usuario.html" class="active-usuario">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.88 6-3.88s5.97 1.89 6 3.88c-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+        <span class="label-text">Mi Perfil</span>
+    </a>
+</div>
+
+<script>
+    // 1. Obtiene el nombre del archivo actual (ej: 'catalogo.html')
+    // y lo limpia para usarlo como identificador.
+    const activePageID = window.location.pathname.split('/').pop().replace('.html', '');
+    
+    // 2. Construye el selector de clase basándose en el identificador (ej: '.active-catalogo')
+    const selector = `.active-${activePageID}`;
+
+    // 3. Busca el enlace correspondiente en la barra lateral.
+    const activeLink = document.querySelector(selector);
+    
+    // 4. Si lo encuentra, le agrega la clase 'active' para aplicar los estilos de énfasis.
+    if (activeLink) {
+        activeLink.classList.add('active');
+    }
+</script>
+    <footer class="site-footer">
+        <div style="display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:12px 18px;color:var(--muted)">
+            <div>© 2025 J-MnM | Data por Rebrickable.</div>
+            <div style="display:flex;gap:12px;align-items:center">
+                <a href="https://wa.me/15551234567" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">WhatsApp</a>
+                <a href="https://www.instagram.com/j_mnm.official?igsh=MWVsZmVheWJibGZnZw==" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Instagram</a>
+            </div>
+        </div>
+    </footer>
+  <header>
+    <div class="brand">
+      <div class="logo">INFO</div>
+      <div>
+        <div class="title" id="setTitle">Cargando Set...</div>
+        <div class="subtitle" id="setID">ID: —</div>
+      </div>
+    </div>
+  </header>
+  
+  <main>
+    <div class="detail-container">
+        <div class="set-image-col">
+            <div id="imagePlaceholder" class="image-placeholder">Cargando imagen...</div>
+
+            <h2 id="set_name_display" class="set-name-display"></h2>
+
+            <div class="stat-box-grid mt-15 full-width">
+                <div class="stat-box stat-box-full">
+                    <span class="value" id="collectionStatusText">NO AGREGADO</span>
+                    <span class="label">ESTADO DE COLECCIÓN</span>
+                </div>
+            </div>
+
+            <button class="btn btn-full" id="addToCollectionBtn">Agregar a mi Colección</button>
+
+            <button class="btn btn-full secondary" id="addToCartBtn">Añadir al Carrito</button>
+
+            <a id="buyLink" target="_blank" class="btn ghost btn-full accent-ghost">Ver en BrickLink (Piezas/Precios)</a>
+
+            <div class="flex-between gap-10 mt-15 full-width">
+                <button class='btn tiny-btn flex-1' id="favBtn">Marcar como Favorito (☆)</button>
+                <button class='btn tiny-btn flex-1 danger-btn' id="removeBtn">Quitar de Colección</button>
+            </div>
+        </div>
+
+        <div class="set-details-col">
+            <div id="generalInfo">
+                <h3 class="section-title">Información General</h3>
+                <div class="stat-box-grid" id="detailStats">
+                    </div>
+                
+                <h3 class="section-title mt-25">Descripción</h3>
+                <p id="descriptionText" class="muted-small"></p>
+            </div>
+            
+            <h3 class="section-title mt-25">Inventario de Piezas</h3>
+            <div class="parts-list" id="partsList">
+                <div class="center-muted">Cargando inventario...</div>
+            </div>
+        </div>
+    </div>
+  </main>
+
+    <script>
+    (function updateCartBadge(){
+        const cart = JSON.parse(localStorage.getItem('shoppingCart')) || {};
+        const count = Object.keys(cart).length;
+        document.querySelectorAll('#cart-count').forEach(el => el.innerText = count);
+    })();
+    window.addEventListener('storage', ()=>{
+        const cart = JSON.parse(localStorage.getItem('shoppingCart')) || {};
+        const count = Object.keys(cart).length;
+        document.querySelectorAll('#cart-count').forEach(el => el.innerText = count);
+    });
+    </script>
+    <script src="cart-utils.js"></script>
+
+  <script>
+    // --- CONFIG ---
+    const API_KEY = '1e6240a0d3dc2d161d3463cf24e830a8';
+    const BASE = 'https://rebrickable.com/api/v3/lego';
+    
+    // Estado
+    let inventory = JSON.parse(localStorage.getItem('legoInventory')) || {}; 
+    let currentSetNum = '';
+
+    // --- UTILITIES ---
+    function fmt(n){return n.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
+    function saveInventory(){ localStorage.setItem('legoInventory', JSON.stringify(inventory)); }
+    function escapeHtml(s){ return s ? s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) : ''; }
+    
+    async function apiFetch(path){
+      const res = await fetch(BASE + path, {headers: {'Authorization': `key ${API_KEY}`}});
+      if(!res.ok){
+        const text = await res.text();
+        throw new Error('API error: '+res.status+' - '+text);
+      }
+      return res.json();
+    }
+    
+    // --- COLECCIÓN MANAGEMENT (Presence/Absence Only) ---
+    function addToCollection(setnum){
+        if(inventory[setnum]) { 
+            alert('¡El set ya está en tu colección!');
+            return;
+        }
+        inventory[setnum] = { isFavorite: false }; 
+        saveInventory();
+        updateCollectionStatus(setnum);
+        alert('¡Set agregado a tu colección!');
+    }
+    
+    function toggleFavorite(setnum){
+        if(!inventory[setnum]) return;
+        inventory[setnum].isFavorite = !inventory[setnum].isFavorite;
+        saveInventory();
+        updateCollectionStatus(setnum);
+    }
+
+    function removeSet(setnum){
+        if(confirm(`¿Estás seguro de que quieres QUITAR el set ${setnum} de tu colección?`)){
+            delete inventory[setnum];
+            saveInventory();
+            updateCollectionStatus(setnum);
+        }
+    }
+
+    // --- UI UPDATES ---
+    function updateCollectionStatus(setnum){
+        const isPresent = !!inventory[setnum];
+        const isFav = isPresent ? inventory[setnum].isFavorite : false;
+        
+        const btn = document.getElementById('addToCollectionBtn');
+        const favBtn = document.getElementById('favBtn');
+        const removeBtn = document.getElementById('removeBtn');
+        const statusText = document.getElementById('collectionStatusText');
+        
+        if (isPresent) {
+            // Está en colección
+            statusText.innerText = 'AGREGADO A LA COLECCIÓN';
+            statusText.style.color = '#10b981';
+            
+            btn.innerText = `Set Agregado (✓)`;
+            btn.disabled = true;
+            btn.style.backgroundColor = 'var(--muted)';
+            
+            removeBtn.disabled = false;
+            favBtn.disabled = false;
+        } else {
+            // No está en colección
+            statusText.innerText = 'NO AGREGADO';
+            statusText.style.color = 'var(--muted)';
+            
+            btn.innerText = `Agregar a mi Colección`;
+            btn.disabled = false;
+            btn.style.backgroundColor = 'var(--accent)';
+            
+            removeBtn.disabled = true;
+            favBtn.disabled = true;
+        }
+        
+        // Estado de Favorito
+        favBtn.innerText = isFav ? `Favorito (★)` : `Marcar como Favorito (☆)`;
+        favBtn.style.backgroundColor = isFav ? '#0ea5e9' : 'var(--card)';
+        favBtn.style.color = isFav ? 'white' : 'var(--muted)';
+        if (!isPresent) { favBtn.style.backgroundColor = 'var(--card)'; favBtn.style.color = 'var(--muted)'; }
+    }
+
+    // --- FETCH & RENDER ---
+    async function loadSetDetails(setnum){
+        try{
+            // 1. Cargar detalles del set
+            const setDetail = await apiFetch(`/sets/${encodeURIComponent(setnum)}/`);
+            
+            document.getElementById('setTitle').innerText = escapeHtml(setDetail.name) || 'Set sin nombre';
+            document.getElementById('set_name_display').innerText = escapeHtml(setDetail.name) || 'Set sin nombre';
+            document.getElementById('setID').innerText = `ID: ${setDetail.set_num || '—'}`;
+            const partsInSet = fmt(setDetail.num_parts) || '—';
+            
+            const imgEl = document.createElement('img');
+            imgEl.src = setDetail.set_img_url || '';
+            imgEl.alt = escapeHtml(setDetail.name);
+            document.getElementById('imagePlaceholder').innerHTML = '';
+            document.getElementById('imagePlaceholder').appendChild(imgEl);
+            
+            // 2. Información General
+            const detailStats = document.getElementById('detailStats');
+            detailStats.innerHTML = `
+                <div class="stat-box">
+                    <span class="value">${setDetail.year_released || '—'}</span>
+                    <span class="label">Año de Lanzamiento</span>
+                </div>
+                <div class="stat-box">
+                    <span class="value">${partsInSet}</span>
+                    <span class="label">Piezas del Set</span>
+                </div>
+                <div class="stat-box">
+                    <span class="value">${setDetail.theme_id || '—'}</span>
+                    <span class="label">ID Temática</span>
+                </div>
+            `;
+            
+            document.getElementById('descriptionText').innerText = `El set ${setDetail.set_num} (${setDetail.name}) es parte de la temática con ID ${setDetail.theme_id} y fue lanzado en ${setDetail.year_released}. Cuenta con ${setDetail.num_parts} piezas.`;
+
+            // 3. Inventario de Piezas y Minifiguras
+            await loadPartsInventory(setnum);
+            
+            // 4. Conectar botones de acción y estado de colección
+            currentSetNum = setnum;
+            updateCollectionStatus(setnum);
+            
+            document.getElementById('addToCollectionBtn').addEventListener('click', () => { addToCollection(currentSetNum); });
+            // Botón añadir al carrito (usa cart-utils)
+            const addCartBtn = document.getElementById('addToCartBtn');
+            if(addCartBtn){
+                addCartBtn.addEventListener('click', ()=>{
+                    const name = setDetail.name || setDetail.set_num;
+                    const parts = setDetail.num_parts || 0;
+                    const price = Math.max(9.99, Math.round(parts * 0.18 * 100)/100);
+                    addToCart(setDetail.set_num, name, price, setDetail.set_img_url || '', parts);
+                    addCartBtn.innerText = 'Añadido al Carrito ✓';
+                    setTimeout(()=> addCartBtn.innerText = 'Añadir al Carrito', 1200);
+                });
+            }
+            document.getElementById('favBtn').addEventListener('click', () => { toggleFavorite(currentSetNum); });
+            document.getElementById('removeBtn').addEventListener('click', () => { removeSet(currentSetNum); });
+            
+            // Link externo (BrickLink)
+            const bricklinkURL = setDetail.set_num ? `https://www.bricklink.com/v2/catalog/catalogitem.page?S=${setDetail.set_num}` : '#';
+            document.getElementById('buyLink').href = bricklinkURL;
+
+        } catch(err){
+            document.getElementById('setTitle').innerText = 'Error al cargar el Set';
+            document.getElementById('setID').innerText = `ID: ${setnum} (No encontrado)`;
+            document.getElementById('imagePlaceholder').innerHTML = `<div class="text-red">Error: Set no encontrado o problemas de conexión.</div>`;
+            console.error(err);
+        }
+    }
+
+    async function loadPartsInventory(setnum){
+        const partsList = document.getElementById('partsList');
+        partsList.innerHTML = `<div class="center-muted">Cargando inventario (piezas y minifiguras)...</div>`;
+        
+        try{
+            // 1. Obtener la lista de piezas *normales* (incluye extras)
+            const partsPromise = apiFetch(`/sets/${encodeURIComponent(setnum)}/parts/?page_size=1000`);
+            
+            // 2. Obtener la lista de minifiguras
+            const minifigsPromise = apiFetch(`/sets/${encodeURIComponent(setnum)}/minifigs/?page_size=100`);
+
+            const [partsData, minifigsData] = await Promise.all([partsPromise, minifigsPromise]);
+            
+            const allParts = partsData.results || [];
+            const minifigs = minifigsData.results || [];
+            
+            // 3. Recolectar las piezas que componen a las minifiguras
+            // Esto es crucial, ya que Rebrickable lista las minifigs como un *sub-inventario*.
+            const minifigPartsPromises = minifigs.map(fig => 
+                apiFetch(`/minifigs/${fig.set_num}/parts/?page_size=100`)
+                .then(data => data.results.map(p => ({ 
+                    ...p, 
+                    isMinifigPart: true, 
+                    minifigName: fig.set_num, // Referencia a la minifig para agrupar
+                    quantity: p.quantity * fig.quantity // Multiplica las piezas por la cantidad de minifigs en el set
+                })))
+            );
+
+            const partsFromMinifigs = (await Promise.all(minifigPartsPromises)).flat();
+            
+            // 4. Combinar y Renderizar
+            partsList.innerHTML = '';
+
+            if(allParts.length === 0 && partsFromMinifigs.length === 0){
+                partsList.innerHTML = `<div class="center-muted">No se encontró un inventario detallado de piezas para este set.</div>`;
+                return;
+            }
+            
+            // Función auxiliar para renderizar un item de pieza
+            const renderPartItem = (partItem, sectionTitle = null) => {
+                const part = partItem.part;
+                const color = partItem.color;
+                const qty = partItem.quantity;
+                
+                if (sectionTitle) {
+                    const title = document.createElement('h4');
+                    title.className = 'section-title';
+                    title.style.marginTop = '20px';
+                    title.innerText = sectionTitle;
+                    partsList.appendChild(title);
+                }
+
+                const el = document.createElement('div'); el.className='parts-item';
+                el.innerHTML = `
+                    <img src='${part.part_img_url || ''}' class='part-img' alt='${escapeHtml(part.name)}'/>
+                    <div class='part-details'>
+                        <div class='name'>${escapeHtml(part.name)}</div>
+                        <div class='info'>Color: ${escapeHtml(color.name)} | ID: ${part.part_num}</div>
+                    </div>
+                    <div class='part-qty'>x${fmt(qty)}</div>
+                `;
+                partsList.appendChild(el);
+            };
+
+            // Mostrar Minifiguras (como entidades completas)
+            if (minifigs.length > 0) {
+                const title = document.createElement('h3');
+                title.className = 'section-title';
+                title.style.marginTop = '25px';
+                title.innerText = `Minifiguras (${minifigs.length} tipos)`;
+                partsList.appendChild(title);
+
+                minifigs.forEach(fig => {
+                    const el = document.createElement('div'); el.className='parts-item minifig-bg';
+                    el.innerHTML = `
+                        <img src='${fig.set_img_url || ''}' class='part-img part-img-circle' alt='${escapeHtml(fig.name)}'/>
+                        <div class='part-details'>
+                            <div class='name fw-700'>${escapeHtml(fig.name)}</div>
+                            <div class='info'>Set ID: ${fig.set_num} | Piezas totales: ${fig.num_parts}</div>
+                        </div>
+                        <div class='part-qty part-qty-large'>x${fig.quantity}</div>
+                    `;
+                    partsList.appendChild(el);
+                });
+            }
+
+            // Mostrar Piezas Normales
+            if (allParts.length > 0) {
+                const title = document.createElement('h3');
+                title.className = 'section-title';
+                title.style.marginTop = '25px';
+                title.innerText = `Piezas del Modelo (${allParts.length} tipos)`;
+                partsList.appendChild(title);
+                allParts.forEach(p => renderPartItem(p));
+            }
+            
+            // Mostrar Piezas de Minifiguras (si queremos un desglose total)
+            // Si solo queremos la lista TOTAL de piezas sin duplicar la información de las minifigs:
+            /*
+            if (partsFromMinifigs.length > 0) {
+                const title = document.createElement('h3');
+                title.className = 'section-title';
+                title.style.marginTop = '25px';
+                title.innerText = `Desglose de Piezas de Minifiguras`;
+                partsList.appendChild(title);
+                partsFromMinifigs.forEach(p => renderPartItem(p));
+            }
+            */
+            
+        } catch(err){
+            partsList.innerHTML = `<div class="text-red center-muted">Error cargando el inventario de piezas o minifiguras.</div>`;
+            console.error("Error completo en Inventario:", err);
+        }
+    }
+
+    // Init
+    (function init(){ 
+        const params = new URLSearchParams(window.location.search);
+        const setNum = params.get('set_num');
+        if (setNum) {
+            loadSetDetails(setNum);
+        } else {
+            document.getElementById('setTitle').innerText = 'Set no especificado';
+            document.getElementById('setID').innerText = 'Por favor, proporciona un set_num en la URL.';
+        }
+    })();
+</script>
+</body>
+</html>

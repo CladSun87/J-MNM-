@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="es"> 
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Catálogo LEGO — J-MnM</title>
+  <meta name="description" content="Catálogo de sets LEGO conectado a la API de Rebrickable. Filtros por temática, búsqueda avanzada y paginación." />
+  <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+  <div class="sidebar">
+    <a href="index.html" class="active-index">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 9v11h6v-6h6v6h6V9z"/></svg>
+        <span class="label-text">Inicio</span>
+    </a>
+    <a href="catalogo.html" class="active-catalogo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 14h16V8H4v10zM9 10h6v6H9z"/></svg>
+        <span class="label-text">Catálogo</span>
+    </a>
+    <a href="coleccion.html" class="active-coleccion">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 2v2H4v7h12v-2h7v2h-2v7H9v2h2v-2h7v-7h-7v2H4V2z"/></svg>
+        <span class="label-text">Colección</span>
+    </a>
+    <a href="detalles.html" class="active-detalles">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <span class="label-text">Detalles</span>
+    </a>
+    <a href="carrito.html" class="active-carrito">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM17 18c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zm-8.8-5h10.4l3.1-7H5.2L4.7 4H2v2h2.2l2.1 5-1.7 3.2c-.28.53-.42 1.15-.42 1.78C4.2 16.99 5 18 6.5 18H17v-2H6.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5H17l2-4H7.9l-1.6 3z"/></svg>
+        <span class="label-text">Mi Carrito <span id="cart-count" class="badge">0</span></span>
+    </a>
+    <a href="usuario.html" class="active-usuario">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.88 6-3.88s5.97 1.89 6 3.88c-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+        <span class="label-text">Mi Perfil</span>
+    </a>
+</div>
+
+<script>
+    // 1. Obtiene el nombre del archivo actual (ej: 'catalogo.html')
+    // y lo limpia para usarlo como identificador.
+    const activePageID = window.location.pathname.split('/').pop().replace('.html', '');
+    
+    // 2. Construye el selector de clase basándose en el identificador (ej: '.active-catalogo')
+    const selector = `.active-${activePageID}`;
+
+    // 3. Busca el enlace correspondiente en la barra lateral.
+    const activeLink = document.querySelector(selector);
+    
+    // 4. Si lo encuentra, le agrega la clase 'active' para aplicar los estilos de énfasis.
+    if (activeLink) {
+        activeLink.classList.add('active');
+    }
+</script>
+  <header>
+    <div class="brand">
+      <div class="logo">CAT</div>
+      <div>
+        <div class="title">Catálogo Oficial de Sets</div>
+        <div class="subtitle">Sets disponibles. J-MnM — piece by piece.</div>
+      </div>
+    </div>
+  </header>
+  
+        <main>
+        <main>
+        <div class="controls">
+            <div class="search control-group flex-grow-1">
+        <label for="search">Buscar set (en tiempo real):</label>
+        <div class="search-input-group">
+          <input type="search" id="search" placeholder="Nombre, ID Set o palabra clave..." />
+        </div>
+      </div>
+      
+      <div class="control-group">
+        <label for="theme_select">Filtrar por temática:</label>
+                <select id="theme_select" class="ghost select-160">
+          <option value="all">Todas las temáticas</option>
+          </select>
+      </div>
+
+      <div class="control-group">
+        <label for="sort">Ordenar por:</label>
+                <select id="sort" class="ghost select-150">
+          <option value="-year_released">Más recientes</option>
+          <option value="year_released">Más antiguos</option>
+          <option value="-num_parts">Más piezas</option>
+          <option value="num_parts">Menos piezas</option>
+        </select>
+      </div>
+            <button class="btn align-self-end" id="reload">Recargar</button>
+    </div>
+
+    <section class="grid" id="catalog"></section>
+
+    <div class="pager" id="pager"></div>
+    <div class="note">Nota: Los precios y estado de colección son estimados localmente.</div>
+</main>
+    <footer class="site-footer">
+        <div style="display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:12px 18px;color:var(--muted)">
+            <div>© 2025 J-MnM | Data por Rebrickable.</div>
+            <div style="display:flex;gap:12px;align-items:center">
+                <a href="https://wa.me/15551234567" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">WhatsApp</a>
+                <a href="https://www.instagram.com/j_mnm.official?igsh=MWVsZmVheWJibGZnZw==" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Instagram</a>
+            </div>
+        </div>
+    </footer>
+    <script src="cart-utils.js"></script>
+    <script>
+    
+    // --- CONFIG ---
+    const API_KEY = '1e6240a0d3dc2d161d3463cf24e830a8';
+    const PAGE_SIZE = 30;
+    const BASE = 'https://rebrickable.com/api/v3/lego';
+
+    // Estado Global
+    let activeThemeId = null;
+    let currentPage = 1;
+    let lastSort = '-year_released';
+    let inventory = JSON.parse(localStorage.getItem('legoInventory')) || {}; 
+    let searchTimeout; // Para la función debounce
+
+    // --- UTILITIES ---
+    function fmt(n){return '$'+n.toFixed(2)}
+    function estimatePrice(num_parts){ // heurística simple
+        if(!num_parts) return 19.99;
+        const p = Math.max(9.99, Math.round(num_parts * 0.18 * 100)/100);
+        return p;
+    }
+    function escapeHtml(s){ return s ? s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) : ''; }
+    
+    async function apiFetch(path){
+        const res = await fetch(BASE + path, {headers: {'Authorization': `key ${API_KEY}`}});
+        if(!res.ok){
+            const text = await res.text();
+            throw new Error('API error: '+res.status+' - '+text);
+        }
+        return res.json();
+    }
+    
+    // Función de DEBOUNCE para la búsqueda instantánea
+    function debounce(func, delay) {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            func();
+        }, delay);
+    }
+    
+    // --- COLECCIÓN (REEMPLAZO DE CARRITO) ---
+    function saveInventory(){ localStorage.setItem('legoInventory', JSON.stringify(inventory)); }
+    function addToCollection(setnum){
+        if(!inventory[setnum]) { inventory[setnum] = { qty: 1, isFavorite: false }; }
+        else { inventory[setnum].qty += 1; }
+        saveInventory();
+        // Solo re-renderiza para actualizar el estado de colección en la tarjeta actual
+        fetchAndRender(false); 
+    }
+
+    // --- THEMES ---
+    async function loadThemes(){
+        try{
+            // Pedimos 500 temáticas para asegurar tener la mayoría
+            const data = await apiFetch('/themes/?page_size=500'); 
+            const themes = data.results || [];
+            
+            const select = document.getElementById('theme_select');
+            
+            // Ordenar alfabéticamente (excluyendo "Todas las temáticas")
+            themes.sort((a, b) => a.name.localeCompare(b.name));
+            
+            // Rellenar el select
+            themes.forEach(t =>{
+                const option = document.createElement('option');
+                option.value = t.id;
+                option.innerText = t.name;
+                select.appendChild(option);
+            });
+
+        }catch(err){
+            console.error('loadThemes',err);
+            const select = document.getElementById('theme_select');
+            select.innerHTML = '<option value="all">Error cargando temas</option>';
+        }
+    }
+
+    // Maneja el cambio de temática
+    function handleThemeChange(){
+        const select = document.getElementById('theme_select');
+        activeThemeId = select.value === 'all' ? null : select.value;
+        
+        // Limpia la búsqueda cuando se cambia el tema para evitar conflictos
+        document.getElementById('search').value = ''; 
+        currentPage = 1; 
+        fetchAndRender();
+    }
+
+    // --- FETCH & RENDER ---
+    async function fetchSets({page=1, search='', ordering=lastSort, themeId=null}={}){
+        let url = `/sets/?page=${page}&page_size=${PAGE_SIZE}&ordering=${ordering}`;
+        
+        const hasSearchQuery = search.length > 0;
+
+        if(hasSearchQuery) {
+            // Si hay una búsqueda, IGNORA el filtro de temática (búsqueda global)
+            url += `&search=${encodeURIComponent(search)}`;
+            themeId = null; // Anula la temática para la llamada API
+        } else if (themeId) {
+            // Si no hay búsqueda, aplica la temática
+            url += `&theme_id=${themeId}`;
+        }
+        
+        const data = await apiFetch(url);
+        return data; 
+    }
+
+    async function fetchAndRender(resetPage=true){
+        const catalog = document.getElementById('catalog');
+            catalog.innerHTML = '<div class="grid-full-col center-muted">Cargando sets...</div>';
+        
+        if(resetPage) currentPage = 1;
+        
+        const q = document.getElementById('search').value.trim();
+        lastSort = document.getElementById('sort').value;
+        
+        try{
+            // El themeId se toma de la variable global activa o del select
+            const themeToFetch = q.length > 0 ? null : activeThemeId;
+            
+            const data = await fetchSets({
+                page:currentPage, 
+                search:q, 
+                ordering:lastSort, 
+                themeId: themeToFetch
+            });
+            
+            renderCatalog(data);
+            renderPager(data);
+            
+            // Si se está buscando, forzamos el select de tema a 'Todas' para indicar que el filtro no aplica.
+            if (q.length > 0) {
+                 document.getElementById('theme_select').value = 'all';
+                 activeThemeId = null; // Para que la paginación de la búsqueda siga funcionando
+            }
+            
+        }catch(err){
+                catalog.innerHTML = '<div class="grid-full-col center-muted">Error cargando sets. Puede que la API haya alcanzado el límite de peticiones.</div>';
+            console.error(err);
+        }
+    }
+
+    function renderCatalog(data){
+        const catalog = document.getElementById('catalog');
+        catalog.innerHTML = '';
+        const sets = data.results || [];
+        if(sets.length===0){ 
+                catalog.innerHTML = '<div class="grid-full-col center-muted">No se encontraron sets con esos criterios.</div>'; 
+            return 
+        }
+
+        sets.forEach(set => {
+            const setnum = set.set_num;
+            
+            // Verifica si el set está en la colección y cuántas copias
+            const qtyInCollection = (inventory[setnum] && inventory[setnum].qty) || 0;
+            const statusText = qtyInCollection > 0 ? `En Colección (${qtyInCollection})` : 'No Coleccionado';
+            const statusClass = qtyInCollection > 0 ? 'status-present' : 'status-absent';
+            
+            const el = document.createElement('article'); el.className='card';
+            el.innerHTML = `
+                <a href="detalles.html?set_num=${setnum}" class="link-clean">
+                    <div class='imgwrap'><img src='${set.set_img_url || ''}' alt='${escapeHtml(set.name)}' class='card-img'/></div>
+                </a>
+                <h4 class='product-name'>
+                    <a href="detalles.html?set_num=${setnum}" class="link-clean">${escapeHtml(set.name)}</a>
+                </h4>
+                <p class='product-desc'>ID: ${setnum || '—'} • Año: ${set.year_released || '—'} • Piezas: ${set.num_parts || '—'}</p>
+                <div class='price-row'>
+                        <div class='price ${statusClass}'>${statusText}</div>
+                    <div style='display:flex;gap:8px'>
+                            <button class='btn tiny-btn add-btn' data-setnum='${setnum}'>Agregar a Colección</button>
+                            <button class='btn tiny-btn addcart-btn' data-setnum='${setnum}' data-name='${escapeHtml(set.name)}' data-img='${set.set_img_url || ''}' data-parts='${set.num_parts || 0}'>Añadir al Carrito</button>
+                    </div>
+                </div>
+            `;
+            catalog.appendChild(el);
+        });
+
+        // add event listeners for buttons
+        document.querySelectorAll('.add-btn').forEach(b => b.addEventListener('click', (e)=>{
+            const id = e.currentTarget.dataset.setnum; 
+            addToCollection(id); 
+            e.currentTarget.innerText='¡Agregado! (+1)'; 
+            setTimeout(()=>e.currentTarget.innerText='Agregar a Colección', 1200);
+        }));
+
+        // add to cart listeners
+        document.querySelectorAll('.addcart-btn').forEach(b => b.addEventListener('click', (e)=>{
+            const ds = e.currentTarget.dataset;
+            const id = ds.setnum;
+            const name = ds.name;
+            const img = ds.img;
+            const parts = parseInt(ds.parts||0,10);
+            const price = estimatePrice(parts);
+            addToCart(id, name, price, img, parts);
+            e.currentTarget.innerText='Añadido ✓';
+            setTimeout(()=>e.currentTarget.innerText='Añadir al Carrito', 1200);
+        }));
+    }
+
+    function renderPager(data){
+        const pager = document.getElementById('pager');
+        pager.innerHTML = '';
+        const count = data.count || 0; 
+        const totalPages = Math.ceil(count / PAGE_SIZE);
+        
+        // No mostrar paginador si no hay resultados
+        if (count === 0) return;
+
+        const info = document.createElement('div'); 
+        info.className = 'muted-small';
+        info.innerText = `Página ${currentPage} de ${totalPages} — ${count} sets encontrados`;
+        
+        const prev = document.createElement('button'); 
+        prev.className='tiny-btn'; prev.innerText='« Anterior'; 
+        prev.disabled = !data.previous;
+        
+        const next = document.createElement('button'); 
+        next.className='tiny-btn'; next.innerText='Siguiente »'; 
+        next.disabled = !data.next;
+        
+        prev.addEventListener('click', ()=>{ 
+            if(currentPage>1){ 
+                currentPage--; 
+                fetchAndRender(false); 
+                window.scrollTo({top: 0, behavior: 'smooth'}); // Mueve al inicio
+            } 
+        });
+        next.addEventListener('click', ()=>{ 
+            currentPage++; 
+            fetchAndRender(false); 
+            window.scrollTo({top: 0, behavior: 'smooth'}); // Mueve al inicio
+        });
+        
+        pager.appendChild(prev); 
+        pager.appendChild(info); 
+        pager.appendChild(next);
+    }
+
+    // --- UI WIRING ---
+    document.getElementById('reload').addEventListener('click', ()=>{ 
+        document.getElementById('search').value = ''; // Limpia la búsqueda al recargar
+        document.getElementById('theme_select').value = 'all'; // Vuelve a todas las temáticas
+        activeThemeId = null;
+        fetchAndRender(); 
+    });
+    
+    // Búsqueda Instantánea con Debounce (300ms)
+    document.getElementById('search').addEventListener('input', (e) => {
+        // Al empezar a escribir, resetea el tema y la página
+        activeThemeId = null;
+        document.getElementById('theme_select').value = 'all';
+        currentPage = 1; 
+        
+        // Espera 300ms antes de llamar a la API
+        debounce(() => fetchAndRender(false), 300); 
+    });
+    
+    // Select de Temas
+    document.getElementById('theme_select').addEventListener('change', handleThemeChange);
+    
+    // Ordenamiento
+    document.getElementById('sort').addEventListener('change', ()=>{ fetchAndRender(); });
+    
+    // Eliminamos el keypress de Enter en la búsqueda ya que ahora es instantánea
+    
+    // Init
+    (async function init(){ 
+        await loadThemes(); 
+        await fetchAndRender(); 
+    })();
+
+
+  </script>
+    <script>
+    (function updateCartBadge(){
+        const cart = JSON.parse(localStorage.getItem('shoppingCart')) || {};
+        const count = Object.keys(cart).length;
+        document.querySelectorAll('#cart-count').forEach(el => el.innerText = count);
+    })();
+    window.addEventListener('storage', ()=>{
+        const cart = JSON.parse(localStorage.getItem('shoppingCart')) || {};
+        const count = Object.keys(cart).length;
+        document.querySelectorAll('#cart-count').forEach(el => el.innerText = count);
+    });
+    </script>
+        <script>
+        (function updateCartBadge(){
+            const cart = JSON.parse(localStorage.getItem('shoppingCart')) || {};
+            const count = Object.keys(cart).length;
+            document.querySelectorAll('#cart-count').forEach(el => el.innerText = count);
+        })();
+        window.addEventListener('storage', ()=>{
+            const cart = JSON.parse(localStorage.getItem('shoppingCart')) || {};
+            const count = Object.keys(cart).length;
+            document.querySelectorAll('#cart-count').forEach(el => el.innerText = count);
+        });
+        </script>
+</body>
+</html>
